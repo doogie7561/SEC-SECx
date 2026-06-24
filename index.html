@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security+ & SecurityX Trainer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --brand: #38bdf8;
+      --brand2: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --good: #22c55e;
+      --border: #334155;
+      --shadow: rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 42%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .title strong { font-size: 1rem; }
+    .title span { color: var(--muted); font-size: .82rem; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 72px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card {
+      background: rgba(17, 24, 39, .92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); }
+    h2 { font-size: 1.2rem; }
+    p { color: var(--muted); line-height: 1.45; }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 92px;
+      justify-content: center;
+    }
+    .stat .num { font-size: 1.8rem; font-weight: 800; color: #fff; }
+    .stat .label { color: var(--muted); font-size: .9rem; }
+    .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button, .fileLabel {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease;
+      min-height: 44px;
+    }
+    button:hover, .fileLabel:hover { border-color: var(--brand); background: #243247; }
+    button:active { transform: scale(.98); }
+    button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; }
+    button.good { background: #166534; border-color: #22c55e; }
+    button.warn { background: #92400e; border-color: #f59e0b; }
+    button.danger { background: #7f1d1d; border-color: #ef4444; }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .85rem;
+      margin: 0 6px 6px 0;
+      background: rgba(2, 6, 23, .35);
+    }
+    .pill.good { color: #86efac; border-color: #166534; }
+    .pill.warn { color: #fcd34d; border-color: #92400e; }
+    .pill.bad { color: #fca5a5; border-color: #7f1d1d; }
+    .questionBox { margin-top: 12px; }
+    .questionText { font-size: 1.18rem; line-height: 1.45; margin-bottom: 14px; }
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      white-space: normal;
+    }
+    .choice .letter {
+      flex: 0 0 auto;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #0f172a;
+      color: var(--brand);
+      font-weight: 700;
+      margin-top: -2px;
+    }
+    .choice.correct { border-color: var(--good); background: rgba(34, 197, 94, .16); }
+    .choice.wrong { border-color: var(--bad); background: rgba(239, 68, 68, .16); }
+    .feedback {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      margin-top: 14px;
+      background: rgba(2, 6, 23, .35);
+    }
+    .feedback.correct { border-color: var(--good); }
+    .feedback.wrong { border-color: var(--bad); }
+    .progressbar { height: 10px; background: #020617; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progressbar > div { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand2)); width: 0%; transition: width .2s ease; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: .88rem; }
+    .table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    .table th, .table td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    .table th { color: #bfdbfe; font-weight: 700; }
+    .labList { display: grid; gap: 8px; }
+    .labItem { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(2, 6, 23, .24); }
+    .labItem input { margin-top: 5px; transform: scale(1.25); }
+    .topActions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    input[type="file"] { display: none; }
+    .selectLike { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: #0f172a; color: var(--text); margin-top: 6px; }
+    @media (max-width: 780px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .topActions { justify-content: flex-start; }
+      .span-8, .span-6, .span-4, .span-3 { grid-column: span 12; }
+      .container { padding: 12px 10px 84px; }
+      .card { padding: 14px; border-radius: 15px; }
+      button, .fileLabel { width: 100%; }
+      .btnrow { gap: 8px; }
+      .stat { min-height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <strong>Security+ & SecurityX Trainer</strong>
+      <span>Beginner path • Lab-driven practice • Local progress saved on this device</span>
+    </div>
+    <div class="topActions">
+      <button class="ghost" onclick="showScreen('home')">Home</button>
+      <button class="ghost" onclick="showScreen('labs')">Lab checklist</button>
+      <button class="ghost" onclick="exportProgress()">Export progress</button>
+      <label class="fileLabel">Import progress<input type="file" accept="application/json" onchange="importProgress(event)"></label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="screen">
+      <div class="grid">
+        <div class="card span-12">
+          <h1>Build Security+ skill with your home lab</h1>
+          <p>This single-file mobile-friendly trainer uses original practice questions, quick explanations, score tracking, practice exams, missed-question review, and lab quests that match the cyber lab you built.</p>
+          <div class="btnrow">
+            <button class="primary" onclick="startPractice('Security+')">Start Security+ practice</button>
+            <button onclick="startPractice('SecurityX')">SecurityX stretch practice</button>
+            <button onclick="startPractice('Mixed')">Mixed practice</button>
+            <button class="warn" onclick="startMissedReview()">Review missed</button>
+          </div>
+        </div>
+        <div class="card span-3 stat"><div class="num" id="statAnswered">0</div><div class="label">Questions answered</div></div>
+        <div class="card span-3 stat"><div class="num" id="statAccuracy">0%</div><div class="label">Overall accuracy</div></div>
+        <div class="card span-3 stat"><div class="num" id="statBestExam">0%</div><div class="label">Best exam score</div></div>
+        <div class="card span-3 stat"><div class="num" id="statMissed">0</div><div class="label">Questions to review</div></div>
+
+        <div class="card span-6">
+          <h2>Practice exams</h2>
+          <p>Exam mode hides corrections until the end, then gives you a score and review list.</p>
+          <div class="btnrow">
+            <button class="primary" onclick="startExam('Security+', 30)">Security+ mini exam</button>
+            <button onclick="startExam('SecurityX', 20)">SecurityX preview exam</button>
+            <button onclick="startExam('Mixed', 40)">Mixed exam</button>
+          </div>
+        </div>
+        <div class="card span-6">
+          <h2>Study flow</h2>
+          <span class="pill good">Learn</span><span class="pill good">Lab</span><span class="pill good">Detect</span><span class="pill good">Document</span><span class="pill warn">SecurityX stretch</span>
+          <p class="small">The best use: read a concept, answer questions, run the matching lab, then write a short incident or risk note.</p>
+        </div>
+        <div class="card span-12">
+          <h2>Domain progress</h2>
+          <div id="domainProgress"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen hidden">
+      <div class="card">
+        <div class="btnrow" style="justify-content:space-between;align-items:center;margin-top:0">
+          <div>
+            <span class="pill" id="qMode">Practice</span>
+            <span class="pill" id="qDomain">Domain</span>
+            <span class="pill" id="qDifficulty">Difficulty</span>
+          </div>
+          <button class="ghost" onclick="endSession()">End session</button>
+        </div>
+        <div class="progressbar" aria-label="progress"><div id="qProgress"></div></div>
+        <p class="small muted" id="qCounter"></p>
+        <div class="questionBox">
+          <div class="questionText" id="qText"></div>
+          <div class="choices" id="qChoices"></div>
+          <div id="qFeedback" class="feedback hidden"></div>
+          <div class="btnrow">
+            <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam" class="screen hidden">
+      <div class="card">
+        <div class="btnrow" style="justify-content:space-between;align-items:center;margin-top:0">
+          <div><span class="pill warn" id="examTitle">Practice Exam</span><span class="pill" id="examCounter"></span></div>
+          <button class="ghost" onclick="endSession()">Exit exam</button>
+        </div>
+        <div class="progressbar"><div id="examProgress"></div></div>
+        <div class="questionBox">
+          <div class="questionText" id="examText"></div>
+          <div class="choices" id="examChoices"></div>
+          <div class="btnrow">
+            <button onclick="examPrev()">Back</button>
+            <button class="primary" onclick="examNext()" id="examNextBtn">Next</button>
+            <button class="good hidden" onclick="finishExam()" id="examFinishBtn">Submit exam</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="screen hidden">
+      <div class="card">
+        <h1 id="resultsTitle">Results</h1>
+        <p id="resultsSummary"></p>
+        <div class="btnrow">
+          <button class="primary" onclick="showScreen('home')">Back home</button>
+          <button onclick="startMissedReview()">Review missed</button>
+          <button onclick="startExam('Security+', 30)">Retake Security+ exam</button>
+        </div>
+        <div id="resultsDetails" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section id="labs" class="screen hidden">
+      <div class="card">
+        <h1>Lab quest checklist</h1>
+        <p>These tasks match your current cyber lab and reinforce Security+ operations skills while building toward SecurityX architecture thinking.</p>
+        <div id="labChecklist" class="labList"></div>
+        <div class="btnrow"><button class="danger" onclick="resetLabChecklist()">Reset checklist</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTION_BANK = [{"id": "Q001", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which security principle says users should receive only the access they need to do their job?", "choices": ["Defense in depth", "Least privilege", "Availability", "Non-repudiation"], "answer": 1, "explanation": "Least privilege limits access to only what is required, reducing damage if an account is abused.", "lab_task": ""}, {"id": "Q002", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "In the CIA triad, which goal is most directly affected when a server goes offline?", "choices": ["Confidentiality", "Integrity", "Availability", "Non-repudiation"], "answer": 2, "explanation": "Availability means systems and data are usable when needed.", "lab_task": ""}, {"id": "Q003", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "A camera at a data center entrance is best described as what type of control?", "choices": ["Physical detective control", "Technical preventive control", "Managerial corrective control", "Compensating cryptographic control"], "answer": 0, "explanation": "A camera is physical, and it helps detect/record activity rather than directly blocking it.", "lab_task": ""}, {"id": "Q004", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which term means a weakness that could be exploited?", "choices": ["Threat", "Risk", "Vulnerability", "Control"], "answer": 2, "explanation": "A vulnerability is a weakness. A threat is what could exploit it, and risk is the potential impact/likelihood.", "lab_task": ""}, {"id": "Q005", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which is the best example of multi-factor authentication?", "choices": ["Password and PIN", "Password and security question", "Password and phone app approval", "Two different passwords"], "answer": 2, "explanation": "MFA uses different factor types, such as something you know plus something you have.", "lab_task": ""}, {"id": "Q006", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which control type is a firewall rule that blocks inbound SSH from untrusted networks?", "choices": ["Preventive", "Detective", "Corrective", "Directive"], "answer": 0, "explanation": "A blocking firewall rule prevents unwanted traffic from reaching the service.", "lab_task": ""}, {"id": "Q007", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "What does AAA stand for in identity and access management?", "choices": ["Authentication, Authorization, Accounting", "Access, Audit, Approval", "Analyze, Alert, Act", "Availability, Authentication, Authorization"], "answer": 0, "explanation": "AAA is Authentication, Authorization, and Accounting.", "lab_task": ""}, {"id": "Q008", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which best describes authentication?", "choices": ["Determining what a user is allowed to access", "Proving who a user is", "Recording what a user did", "Encrypting a user session"], "answer": 1, "explanation": "Authentication proves identity. Authorization determines allowed actions.", "lab_task": ""}, {"id": "Q009", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which best describes defense in depth?", "choices": ["Using one very strong control", "Using layered controls so one failure does not ruin everything", "Encrypting all backups", "Only allowing administrators to log in"], "answer": 1, "explanation": "Defense in depth uses multiple layers of control, such as segmentation, logging, hardening, and access control.", "lab_task": ""}, {"id": "Q010", "cert": "Security+", "domain": "General Security Concepts", "difficulty": "Beginner", "question": "Which is an example of a corrective control?", "choices": ["Restoring a VM from backup after compromise", "A login banner", "A motion detector", "A password policy"], "answer": 0, "explanation": "Corrective controls help recover or restore after an issue occurs.", "lab_task": ""}, {"id": "Q011", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Your Kali VM is 10.50.0.10 and Ubuntu target is 10.50.0.20 on vmbr1. What does that make vmbr1?", "choices": ["A public internet subnet", "An isolated lab network", "A DNS server", "A Windows domain"], "answer": 1, "explanation": "vmbr1 is your private internal-only bridge. It lets lab VMs communicate without exposing them to your home network.", "lab_task": "In Proxmox, review which VMs are attached to vmbr1."}, {"id": "Q012", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Which protocol normally uses TCP port 22?", "choices": ["HTTP", "SSH", "DNS", "NTP"], "answer": 1, "explanation": "SSH commonly listens on TCP port 22.", "lab_task": ""}, {"id": "Q013", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Which protocol normally uses TCP port 80?", "choices": ["HTTP", "HTTPS", "SSH", "Syslog"], "answer": 0, "explanation": "HTTP normally uses TCP port 80.", "lab_task": ""}, {"id": "Q014", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Which protocol normally uses TCP port 443?", "choices": ["HTTP", "HTTPS", "DNS", "SMTP"], "answer": 1, "explanation": "HTTPS normally uses TCP port 443.", "lab_task": ""}, {"id": "Q015", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Why should intentionally vulnerable VMs stay off vmbr0?", "choices": ["They need more CPU", "They should not directly touch the home network", "They cannot run Linux", "They cannot be scanned"], "answer": 1, "explanation": "Vulnerable systems should be isolated so mistakes or compromise do not affect trusted networks.", "lab_task": ""}, {"id": "Q016", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "What is the purpose of network segmentation?", "choices": ["Make all hosts easier to ping", "Limit communication between groups of systems", "Remove all need for logging", "Make IP addresses shorter"], "answer": 1, "explanation": "Segmentation limits movement and reduces blast radius.", "lab_task": ""}, {"id": "Q017", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "A server has no open ports in an Nmap scan. What does that usually mean?", "choices": ["The host is definitely compromised", "No scanned services are listening", "The host has no IP address", "DNS is broken"], "answer": 1, "explanation": "Closed ports mean no service is listening on those scanned ports, even if the host is reachable.", "lab_task": ""}, {"id": "Q018", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Which command is used in your lab to identify open services and versions?", "choices": ["ip addr", "nmap -sV", "passwd", "logger"], "answer": 1, "explanation": "nmap -sV attempts service/version detection.", "lab_task": ""}, {"id": "Q019", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "What is the safest role for repo-01 in your lab?", "choices": ["A router from cyber lab to internet", "A package/update broker only", "A vulnerable target", "A domain controller"], "answer": 1, "explanation": "repo-01 should provide controlled update services, not act as a router between networks.", "lab_task": ""}, {"id": "Q020", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Beginner", "question": "Why should IP forwarding stay disabled on repo-01 and elk-01?", "choices": ["To prevent them from routing cyber lab traffic into vmbr0", "To make SSH faster", "To enable DHCP", "To improve Apache performance"], "answer": 0, "explanation": "Dual-homed systems can accidentally bridge networks if routing is enabled.", "lab_task": ""}, {"id": "Q021", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Kibana shows 'Failed password for invalid user fakeuser from 10.50.0.10'. What kind of activity is this evidence of?", "choices": ["Successful backup", "Failed SSH login attempt", "DNS zone transfer", "File integrity success"], "answer": 1, "explanation": "The event shows an SSH authentication failure from Kali to the Ubuntu target.", "lab_task": "From Kali, run ssh fakeuser@10.50.0.20, then search fakeuser in Kibana."}, {"id": "Q022", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Repeated failed logins against SSH could indicate which attack?", "choices": ["Brute force", "ARP cache poisoning only", "SQL injection only", "Disk encryption"], "answer": 0, "explanation": "Repeated authentication attempts often indicate brute force, password spraying, or reconnaissance.", "lab_task": ""}, {"id": "Q023", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Which mitigation best reduces the risk of SSH password brute force?", "choices": ["Disable all logging", "Use strong passwords or SSH keys and monitor failures", "Open more ports", "Remove all patches"], "answer": 1, "explanation": "Strong authentication and monitoring reduce the likelihood and improve detection.", "lab_task": ""}, {"id": "Q024", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Which is the best first step in vulnerability management?", "choices": ["Delete all logs", "Discover assets and services", "Ignore medium findings", "Disable backups"], "answer": 1, "explanation": "You cannot manage vulnerabilities well until you know what assets and services exist.", "lab_task": ""}, {"id": "Q025", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "What does CVE refer to?", "choices": ["A public identifier for known vulnerabilities", "A password hashing method", "A firewall mode", "A type of IP address"], "answer": 0, "explanation": "CVE identifiers provide a common reference for known vulnerabilities.", "lab_task": ""}, {"id": "Q026", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "What does CVSS help estimate?", "choices": ["Vulnerability severity", "CPU speed", "Wireless signal strength", "Disk space"], "answer": 0, "explanation": "CVSS is used to score vulnerability severity.", "lab_task": ""}, {"id": "Q027", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "An unpatched Apache server is an example of which security concern?", "choices": ["Vulnerability", "Encryption", "Non-repudiation", "Availability control"], "answer": 0, "explanation": "Unpatched software may contain known vulnerabilities that attackers can exploit.", "lab_task": ""}, {"id": "Q028", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Which is a likely indicator of reconnaissance?", "choices": ["Many different ports probed from one source", "A successful scheduled backup", "A user changing their wallpaper", "A disk being formatted during installation"], "answer": 0, "explanation": "Port scanning and service probing are common reconnaissance activities.", "lab_task": ""}, {"id": "Q029", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Which action validates that a patch fixed an exposed service issue?", "choices": ["Write a memo only", "Rescan and compare results", "Turn off the SIEM", "Delete the VM"], "answer": 1, "explanation": "Validation requires checking whether the exposure or vulnerability remains after remediation.", "lab_task": ""}, {"id": "Q030", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Beginner", "question": "Which is the best way to describe risk?", "choices": ["Threat plus vulnerability plus impact/likelihood", "Only a missing patch", "Only a hacker", "Only a firewall rule"], "answer": 0, "explanation": "Risk considers threats, vulnerabilities, likelihood, and impact.", "lab_task": ""}, {"id": "Q031", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "What is a SIEM primarily used for?", "choices": ["Storing passwords", "Centralizing and analyzing security logs", "Replacing all firewalls", "Creating CPU cores"], "answer": 1, "explanation": "A SIEM collects, stores, searches, and analyzes security events from multiple sources.", "lab_task": ""}, {"id": "Q032", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "In your ELK pipeline, which component provides the web dashboard?", "choices": ["Elasticsearch", "Logstash", "Kibana", "rsyslog"], "answer": 2, "explanation": "Kibana is the dashboard/search interface.", "lab_task": ""}, {"id": "Q033", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "In your ELK pipeline, which component stores the log data?", "choices": ["Elasticsearch", "Kali", "Apache", "SSH"], "answer": 0, "explanation": "Elasticsearch stores and indexes the log data.", "lab_task": ""}, {"id": "Q034", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "In your ELK pipeline, which component receives syslog on UDP port 5514?", "choices": ["Kibana", "Logstash", "Firefox", "Nmap"], "answer": 1, "explanation": "Logstash is configured to listen for UDP syslog traffic on port 5514.", "lab_task": ""}, {"id": "Q035", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which Linux command can generate a test syslog event?", "choices": ["logger", "nmap", "chmod", "route"], "answer": 0, "explanation": "logger writes a message to syslog, which can then be forwarded to ELK.", "lab_task": ""}, {"id": "Q036", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which Kibana app lets you search raw log events?", "choices": ["Discover", "Canvas only", "Dev Tools only", "Maps"], "answer": 0, "explanation": "Discover is used to search and inspect indexed events.", "lab_task": ""}, {"id": "Q037", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "What should you check first if Kibana shows no cyberlab data?", "choices": ["Whether the cyberlab-syslog index exists", "Whether the mouse works", "Whether Apache is blue", "Whether the VM has a desktop background"], "answer": 0, "explanation": "If the index does not exist, Logstash may not be receiving or writing logs yet.", "lab_task": ""}, {"id": "Q038", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which event source produced your failed SSH login events?", "choices": ["ubuntu-target-01", "repo-01 only", "Windows Update", "Kibana itself"], "answer": 0, "explanation": "The SSH service on ubuntu-target-01 generated the authentication logs.", "lab_task": ""}, {"id": "Q039", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "During incident response, what should you do after detecting suspicious activity?", "choices": ["Ignore it", "Analyze scope and evidence", "Delete all logs", "Disable all users immediately without review"], "answer": 1, "explanation": "Detection is followed by analysis to understand scope, impact, and next actions.", "lab_task": ""}, {"id": "Q040", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which is best evidence for your failed SSH login lab?", "choices": ["A screenshot of a game", "Kibana event showing source IP, target host, and failure message", "A blank terminal", "A router advertisement"], "answer": 1, "explanation": "Good evidence includes source, target, time, event message, and data source.", "lab_task": ""}, {"id": "Q041", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "What does a saved search in Kibana help you do?", "choices": ["Delete Elasticsearch", "Reuse an investigation query", "Install Linux", "Disable networking"], "answer": 1, "explanation": "Saved searches make common investigations repeatable.", "lab_task": ""}, {"id": "Q042", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which search phrase found your first real SSH attack simulation?", "choices": ["Failed password", "Coffee", "BIOS update", "No breakdown"], "answer": 0, "explanation": "The SSH logs contained 'Failed password' for the invalid user.", "lab_task": ""}, {"id": "Q043", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "What is a false positive?", "choices": ["A real attack that was missed", "An alert that looks malicious but is benign", "A deleted backup", "An encrypted file"], "answer": 1, "explanation": "A false positive is an alert or detection that is not actually malicious.", "lab_task": ""}, {"id": "Q044", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Which command shows listening ports on Ubuntu?", "choices": ["sudo ss -tulpen", "mkdir", "clear", "hostnamectl set-hostname"], "answer": 0, "explanation": "ss shows sockets and listening ports; -tulpen shows TCP/UDP listeners with process details.", "lab_task": ""}, {"id": "Q045", "cert": "Security+", "domain": "Security Operations", "difficulty": "Beginner", "question": "Why should you take VM snapshots during lab training?", "choices": ["To make the VM vulnerable", "To restore a known-good state after mistakes", "To turn off logging", "To bypass authentication"], "answer": 1, "explanation": "Snapshots let you experiment and recover quickly.", "lab_task": ""}, {"id": "Q046", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which document lists systems, owners, IPs, and purposes?", "choices": ["Asset inventory", "Password dump", "Exploit code", "Cipher suite"], "answer": 0, "explanation": "An asset inventory records what systems exist and who owns them.", "lab_task": ""}, {"id": "Q047", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which item belongs in a risk register?", "choices": ["Risk, impact, likelihood, owner, treatment", "Only IP addresses", "Only passwords", "Only CPU temperature"], "answer": 0, "explanation": "Risk registers track risks, impact, likelihood, controls, owners, and status.", "lab_task": ""}, {"id": "Q048", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "What is the purpose of a policy?", "choices": ["High-level management direction", "A one-time terminal command", "An exploit", "A packet capture"], "answer": 0, "explanation": "Policies state high-level requirements and management direction.", "lab_task": ""}, {"id": "Q049", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "What is the purpose of a procedure?", "choices": ["Step-by-step instructions", "A legal regulation only", "A random note", "A password hash"], "answer": 0, "explanation": "Procedures explain how to carry out a task step by step.", "lab_task": ""}, {"id": "Q050", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which statement is best for an executive summary?", "choices": ["Nmap -sV used SYN packets", "A failed SSH login attempt was detected and reviewed; no successful login was observed", "The terminal was black", "The YAML had spaces"], "answer": 1, "explanation": "Executives need concise risk and outcome summaries, not every command detail.", "lab_task": ""}, {"id": "Q051", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which is the best reason to document lab findings?", "choices": ["To build investigation and reporting habits", "To reduce RAM", "To hide mistakes", "To make Nmap faster"], "answer": 0, "explanation": "Documentation turns hands-on activity into reusable security analysis.", "lab_task": ""}, {"id": "Q052", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "A compensating control is used when...", "choices": ["A primary control cannot be fully implemented", "No risk exists", "Logs are deleted", "All systems are offline"], "answer": 0, "explanation": "A compensating control reduces risk when the ideal control is not feasible.", "lab_task": ""}, {"id": "Q053", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which is a good patch management order?", "choices": ["Discover, prioritize, remediate, validate, report", "Delete, ignore, hope, repeat", "Scan only after an incident", "Disable all services forever"], "answer": 0, "explanation": "Patch management should be structured and evidence-based.", "lab_task": ""}, {"id": "Q054", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Why should practice exam questions not be brain dumps?", "choices": ["Brain dumps violate exam policy and harm real learning", "They improve ethics", "They are required", "They are safer than labs"], "answer": 0, "explanation": "Use original questions and official objectives, not real exam dumps.", "lab_task": ""}, {"id": "Q055", "cert": "Security+", "domain": "Security Program Management", "difficulty": "Beginner", "question": "Which best describes residual risk?", "choices": ["Risk that remains after controls are applied", "Risk before any controls", "Risk that was never assessed", "A firewall rule name"], "answer": 0, "explanation": "Residual risk is what remains after mitigation.", "lab_task": ""}, {"id": "Q056", "cert": "SecurityX", "domain": "Governance, Risk, and Compliance", "difficulty": "Stretch", "question": "A business unit cannot patch a critical legacy application for 60 days. What is the best SecurityX-style response?", "choices": ["Ignore the risk", "Document risk, apply compensating controls, assign owner, and set review date", "Delete all logs", "Open the application to the internet"], "answer": 1, "explanation": "Advanced security work balances business constraints with documented risk treatment and compensating controls.", "lab_task": ""}, {"id": "Q057", "cert": "SecurityX", "domain": "Governance, Risk, and Compliance", "difficulty": "Stretch", "question": "Which artifact best helps leadership compare security risks across systems?", "choices": ["Risk register", "Nmap help screen", "SSH banner", "Desktop wallpaper"], "answer": 0, "explanation": "A risk register helps track risk, impact, likelihood, owners, and treatment.", "lab_task": ""}, {"id": "Q058", "cert": "SecurityX", "domain": "Security Architecture", "difficulty": "Stretch", "question": "Which is the main architectural risk of dual-homed systems like repo-01 and elk-01?", "choices": ["They might accidentally bridge isolated and trusted networks", "They cannot run Linux", "They cannot use static IPs", "They are always encrypted"], "answer": 0, "explanation": "Dual-homed systems must be carefully controlled so they do not route traffic between trust zones.", "lab_task": ""}, {"id": "Q059", "cert": "SecurityX", "domain": "Security Architecture", "difficulty": "Stretch", "question": "What is the best long-term replacement for your temporary vmbr1-only isolation once the Netgate arrives?", "choices": ["VLANs with explicit firewall rules", "One flat network with all hosts", "Disable all logging", "Use only loopback addresses"], "answer": 0, "explanation": "VLANs and firewall policies provide manageable segmentation and controlled inter-zone access.", "lab_task": ""}, {"id": "Q060", "cert": "SecurityX", "domain": "Security Architecture", "difficulty": "Stretch", "question": "Which architecture decision is strongest?", "choices": ["Put vulnerable VMs on the home LAN", "Keep vulnerable VMs isolated and route only approved services through controlled brokers", "Give every VM two NICs", "Turn off all monitoring"], "answer": 1, "explanation": "Controlled pathways reduce risk while preserving needed functions such as patching and logging.", "lab_task": ""}, {"id": "Q061", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "Which engineering practice makes server builds repeatable?", "choices": ["Manual undocumented changes", "Configuration management or scripted build checklists", "Guessing package names", "Avoiding version control"], "answer": 1, "explanation": "Repeatable builds reduce drift and make environments easier to audit and recover.", "lab_task": ""}, {"id": "Q062", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "Why is central logging valuable for enterprise security engineering?", "choices": ["It prevents all attacks", "It gives investigators searchable evidence across systems", "It replaces patching", "It removes the need for identity controls"], "answer": 1, "explanation": "Central logging does not prevent everything, but it provides visibility and investigation evidence.", "lab_task": ""}, {"id": "Q063", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "A detection catches many normal admin logins as suspicious. What should you tune?", "choices": ["False positive logic and context", "The CPU fan", "The wallpaper", "The IP address of every host"], "answer": 0, "explanation": "Detection engineering requires tuning logic, context, severity, and exceptions.", "lab_task": ""}, {"id": "Q064", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "Which is a better enterprise patch strategy?", "choices": ["Patch randomly", "Risk-based timelines by severity and asset criticality", "Never patch", "Patch only after compromise"], "answer": 1, "explanation": "SecurityX-level thinking prioritizes based on severity, exploitability, exposure, and business impact.", "lab_task": ""}, {"id": "Q065", "cert": "SecurityX", "domain": "Security Operations", "difficulty": "Stretch", "question": "A failed SSH login is detected. What is the best next triage question?", "choices": ["Was there a successful login from the same source afterward?", "What color is the terminal?", "Can we delete the SIEM?", "Can we ignore all failed logins?"], "answer": 0, "explanation": "A key triage step is determining whether suspicious attempts led to successful access.", "lab_task": ""}, {"id": "Q066", "cert": "SecurityX", "domain": "Security Operations", "difficulty": "Stretch", "question": "Which response playbook section defines who must be notified during a high-severity incident?", "choices": ["Communication plan", "CPU inventory", "Terminal theme", "DNS cache"], "answer": 0, "explanation": "The communication plan defines notification paths, stakeholders, and escalation.", "lab_task": ""}, {"id": "Q067", "cert": "SecurityX", "domain": "Security Operations", "difficulty": "Stretch", "question": "Which metric best supports detection improvement?", "choices": ["Mean time to detect and investigate", "Monitor size", "Keyboard brand", "Number of desktop icons"], "answer": 0, "explanation": "Operational metrics such as MTTD/MTTR help improve detection and response.", "lab_task": ""}, {"id": "Q068", "cert": "SecurityX", "domain": "Security Operations", "difficulty": "Stretch", "question": "Which control improves forensic readiness?", "choices": ["Centralized time-synchronized logs", "No clocks on servers", "Local-only logs that overwrite daily", "Disabling all authentication logs"], "answer": 0, "explanation": "Time-synchronized centralized logs make timelines and evidence correlation easier.", "lab_task": ""}, {"id": "Q069", "cert": "SecurityX", "domain": "Security Architecture", "difficulty": "Stretch", "question": "Why should SecurityX candidates practice explaining technical risk in business language?", "choices": ["Senior roles must justify security decisions to stakeholders", "It makes scans faster", "It removes need for technical knowledge", "It changes TCP ports"], "answer": 0, "explanation": "SecurityX expects architecture and leadership-level judgment, not only tool usage.", "lab_task": ""}, {"id": "Q070", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "Which design best supports least privilege for SSH administration?", "choices": ["Shared root password", "Named users, sudo logging, MFA or SSH keys, and restricted admin access", "Anonymous login", "Disable all logs"], "answer": 1, "explanation": "Enterprise access design requires named accountability, strong authentication, and auditability.", "lab_task": ""}, {"id": "Q071", "cert": "SecurityX", "domain": "Governance, Risk, and Compliance", "difficulty": "Stretch", "question": "Which activity best demonstrates governance in your lab?", "choices": ["Creating a policy for logging, patching, and access control", "Running random commands", "Ignoring failed logins", "Removing all documentation"], "answer": 0, "explanation": "Governance means defining expectations, ownership, standards, and oversight.", "lab_task": ""}, {"id": "Q072", "cert": "SecurityX", "domain": "Security Architecture", "difficulty": "Stretch", "question": "In a segmented network, why should the logging server receive logs from targets but not allow targets full admin access?", "choices": ["To enforce one-way operational purpose and limit compromise paths", "To make logs unreadable", "To increase false positives", "To avoid all monitoring"], "answer": 0, "explanation": "Systems should communicate only as needed. Log submission does not require broad administrative access.", "lab_task": ""}, {"id": "Q073", "cert": "SecurityX", "domain": "Security Engineering", "difficulty": "Stretch", "question": "What is configuration drift?", "choices": ["Systems gradually differing from the approved baseline", "A type of password", "A network cable failure only", "A DNS record"], "answer": 0, "explanation": "Configuration drift occurs when systems change over time and no longer match the secure baseline.", "lab_task": ""}, {"id": "Q074", "cert": "SecurityX", "domain": "Security Operations", "difficulty": "Stretch", "question": "Which dashboard would be most useful for a small SOC lab?", "choices": ["Failed logins over time by source and target", "Random colors by username", "Disk wallpaper changes", "Keyboard activity without context"], "answer": 0, "explanation": "A SOC dashboard should summarize meaningful security events and trends.", "lab_task": ""}, {"id": "Q075", "cert": "SecurityX", "domain": "Governance, Risk, and Compliance", "difficulty": "Stretch", "question": "Which is the best way to handle an accepted risk?", "choices": ["Document owner approval, reason, duration, and review date", "Never write it down", "Delete the asset inventory", "Pretend the risk is fixed"], "answer": 0, "explanation": "Accepted risk should be explicit, owned, time-bound, and reviewed.", "lab_task": ""}, {"id": "Q076", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Your Nmap scan shows 22/tcp open ssh and 80/tcp open http on ubuntu-target-01. What should you do next as an analyst?", "choices": ["Document the exposed services and verify whether they are required", "Assume compromise immediately", "Delete the server", "Disable Kibana"], "answer": 0, "explanation": "Analysts document exposure, validate business/lab need, and recommend appropriate controls.", "lab_task": ""}, {"id": "Q077", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Kibana has documents but your search shows no results. What should you check first?", "choices": ["Time range", "Monitor brightness", "Mouse speed", "CPU core count"], "answer": 0, "explanation": "Kibana searches are time-bound; incorrect time range can hide existing data.", "lab_task": ""}, {"id": "Q078", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Which field is best for identifying the target host in your Kibana logs?", "choices": ["host.hostname", "button.color", "font.size", "image.width"], "answer": 0, "explanation": "host.hostname identifies the system that produced the event.", "lab_task": ""}, {"id": "Q079", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Which field is best for identifying the target IP in your Kibana logs?", "choices": ["host.ip", "event.original only", "process.pid only", "@version only"], "answer": 0, "explanation": "host.ip records the IP address associated with the log source.", "lab_task": ""}, {"id": "Q080", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Which field often contains the raw syslog message?", "choices": ["event.original", "sort.fields", "dashboard.name", "vmbr0"], "answer": 0, "explanation": "event.original commonly stores the original raw event text.", "lab_task": ""}, {"id": "Q081", "cert": "Security+", "domain": "Security Architecture", "difficulty": "Applied", "question": "Why did your cyber lab use repo-01 for updates instead of giving every cyber VM full internet routing?", "choices": ["To reduce exposure while still allowing controlled package updates", "Because updates never need internet", "Because SSH requires it", "Because Kibana cannot work otherwise"], "answer": 0, "explanation": "A broker/cache reduces the need for broad outbound access from isolated lab systems.", "lab_task": ""}, {"id": "Q082", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "If docker ps shows elasticsearch and kibana running but no cyberlab index exists, what is likely missing?", "choices": ["Log input into Logstash or successful output to Elasticsearch", "A mouse driver", "A larger monitor", "A different username color"], "answer": 0, "explanation": "The index is created when events are ingested and written to Elasticsearch.", "lab_task": ""}, {"id": "Q083", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "What does 'Host is up' in Nmap mean?", "choices": ["Nmap believes the target is reachable", "All ports are open", "The system is patched", "The target is compromised"], "answer": 0, "explanation": "Host is up means the host responded; it says nothing by itself about compromise or open services.", "lab_task": ""}, {"id": "Q084", "cert": "Security+", "domain": "Threats, Vulnerabilities, and Mitigations", "difficulty": "Applied", "question": "A service is listening on 0.0.0.0:22. What does 0.0.0.0 mean in this context?", "choices": ["Listening on all IPv4 interfaces", "The port is closed", "The host has no IP", "Only loopback is allowed"], "answer": 0, "explanation": "0.0.0.0 means the service is bound to all IPv4 interfaces.", "lab_task": ""}, {"id": "Q085", "cert": "Security+", "domain": "Security Operations", "difficulty": "Applied", "question": "Which action best confirms that rsyslog forwarding works?", "choices": ["Send a logger test message and find it in Logstash/Kibana", "Change the wallpaper", "Restart the browser", "Run whoami only"], "answer": 0, "explanation": "A generated logger message creates controlled evidence to test the pipeline.", "lab_task": ""}];
+    const LABS = [
+      'Identify all current cyber lab systems and IPs: Kali 10.50.0.10, Ubuntu target 10.50.0.20, ELK 10.50.0.30, repo 10.50.0.40.',
+      'Run nmap -n -sn 10.50.0.0/24 from Kali and document live hosts.',
+      'Run nmap -n -sV -p 22,80 10.50.0.20 and document exposed services.',
+      'Generate a failed SSH login from Kali using ssh fakeuser@10.50.0.20.',
+      'Find the failed SSH login in Kibana Discover.',
+      'Save a Kibana search named Failed SSH Logins.',
+      'Write a mini incident report for the failed SSH login event.',
+      'Verify repo-01 is not routing by checking net.ipv4.ip_forward = 0.',
+      'Verify Ubuntu target can use repo-01 as an APT proxy.',
+      'Create a before-hardening scan report and an after-hardening scan report.',
+      'Create an architecture decision note explaining why the cyber lab is isolated.',
+      'Build a basic risk register entry for SSH brute-force attempts.'
+    ];
+    const STORE_KEY = 'secplus_securityx_html_trainer_v1';
+    let progress = loadProgress();
+    let session = null;
+    let exam = null;
+
+    function loadProgress() {
+      const blank = { stats: {}, missed: [], exams: [], labs: {}, created: new Date().toISOString() };
+      try { return Object.assign(blank, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); }
+      catch { return blank; }
+    }
+    function saveProgress() { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); updateStats(); }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function filterQuestions(mode) {
+      if (mode === 'Mixed') return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.cert === mode);
+    }
+    function recordAnswer(q, correct) {
+      if (!progress.stats[q.id]) progress.stats[q.id] = { attempts: 0, correct: 0, last: null };
+      progress.stats[q.id].attempts++;
+      if (correct) progress.stats[q.id].correct++;
+      progress.stats[q.id].last = new Date().toISOString();
+      const missedSet = new Set(progress.missed || []);
+      if (correct) missedSet.delete(q.id); else missedSet.add(q.id);
+      progress.missed = [...missedSet];
+      saveProgress();
+    }
+    function updateStats() {
+      let answered = 0, correct = 0;
+      Object.values(progress.stats || {}).forEach(s => { answered += s.attempts; correct += s.correct; });
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statAccuracy').textContent = answered ? Math.round(correct / answered * 100) + '%' : '0%';
+      document.getElementById('statMissed').textContent = (progress.missed || []).length;
+      const best = (progress.exams || []).reduce((m,e) => Math.max(m, e.scorePct || 0), 0);
+      document.getElementById('statBestExam').textContent = best + '%';
+      renderDomainProgress();
+    }
+    function renderDomainProgress() {
+      const domains = {};
+      QUESTION_BANK.forEach(q => {
+        if (!domains[q.domain]) domains[q.domain] = { total: 0, answered: 0, correct: 0, attempts: 0 };
+        domains[q.domain].total++;
+        const s = progress.stats[q.id];
+        if (s && s.attempts) { domains[q.domain].answered++; domains[q.domain].correct += s.correct; domains[q.domain].attempts += s.attempts; }
+      });
+      const html = Object.entries(domains).map(([d,s]) => {
+        const pct = s.attempts ? Math.round(s.correct / s.attempts * 100) : 0;
+        const width = Math.round(s.answered / s.total * 100);
+        return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${escapeHtml(d)}</strong><span class="muted small">${s.answered}/${s.total} practiced • ${pct}% accuracy</span></div><div class="progressbar"><div style="width:${width}%"></div></div></div>`;
+      }).join('');
+      document.getElementById('domainProgress').innerHTML = html;
+    }
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'home') updateStats();
+      if (id === 'labs') renderLabs();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function startPractice(mode) {
+      let qs = shuffle(filterQuestions(mode));
+      session = { mode, qs, idx: 0, answered: false, score: 0 };
+      showScreen('quiz');
+      renderQuestion();
+    }
+    function startMissedReview() {
+      const missed = new Set(progress.missed || []);
+      const qs = shuffle(QUESTION_BANK.filter(q => missed.has(q.id)));
+      if (!qs.length) { alert('No missed questions yet. Missed questions will appear here after practice or exams.'); return; }
+      session = { mode: 'Missed Review', qs, idx: 0, answered: false, score: 0 };
+      showScreen('quiz');
+      renderQuestion();
+    }
+    function renderQuestion() {
+      const q = session.qs[session.idx];
+      session.answered = false;
+      document.getElementById('qMode').textContent = session.mode;
+      document.getElementById('qDomain').textContent = q.domain;
+      document.getElementById('qDifficulty').textContent = q.difficulty;
+      document.getElementById('qCounter').textContent = `Question ${session.idx + 1} of ${session.qs.length}`;
+      document.getElementById('qProgress').style.width = `${(session.idx) / session.qs.length * 100}%`;
+      document.getElementById('qText').textContent = q.question;
+      const choices = document.getElementById('qChoices');
+      choices.innerHTML = '';
+      q.choices.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'choice';
+        b.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(c)}</span>`;
+        b.onclick = () => answerPractice(i);
+        choices.appendChild(b);
+      });
+      document.getElementById('qFeedback').className = 'feedback hidden';
+      document.getElementById('qFeedback').innerHTML = '';
+      document.getElementById('nextBtn').classList.add('hidden');
+    }
+    function answerPractice(i) {
+      if (session.answered) return;
+      const q = session.qs[session.idx];
+      const correct = i === q.answer;
+      session.answered = true;
+      if (correct) session.score++;
+      recordAnswer(q, correct);
+      [...document.querySelectorAll('#qChoices .choice')].forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === q.answer) b.classList.add('correct');
+        else if (idx === i) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('qFeedback');
+      fb.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+      fb.innerHTML = `<h3>${correct ? 'Correct' : 'Not quite'}</h3><p><strong>Answer:</strong> ${escapeHtml(q.choices[q.answer])}</p><p>${escapeHtml(q.explanation)}</p>${q.lab_task ? `<p><strong>Lab task:</strong> ${escapeHtml(q.lab_task)}</p>` : ''}`;
+      document.getElementById('nextBtn').classList.remove('hidden');
+      document.getElementById('qProgress').style.width = `${(session.idx + 1) / session.qs.length * 100}%`;
+    }
+    function nextQuestion() {
+      if (session.idx < session.qs.length - 1) { session.idx++; renderQuestion(); }
+      else showPracticeResults();
+    }
+    function showPracticeResults() {
+      showScreen('results');
+      const pct = Math.round(session.score / session.qs.length * 100);
+      document.getElementById('resultsTitle').textContent = 'Practice complete';
+      document.getElementById('resultsSummary').textContent = `Score: ${session.score}/${session.qs.length} (${pct}%). Keep reviewing missed questions and rerun the matching labs.`;
+      document.getElementById('resultsDetails').innerHTML = '';
+    }
+    function startExam(mode, n) {
+      const pool = shuffle(filterQuestions(mode));
+      const qs = pool.slice(0, Math.min(n, pool.length));
+      exam = { mode, qs, idx: 0, answers: Array(qs.length).fill(null) };
+      showScreen('exam');
+      renderExam();
+    }
+    function renderExam() {
+      const q = exam.qs[exam.idx];
+      document.getElementById('examTitle').textContent = `${exam.mode} Exam`;
+      document.getElementById('examCounter').textContent = `Question ${exam.idx + 1} of ${exam.qs.length}`;
+      document.getElementById('examProgress').style.width = `${(exam.idx) / exam.qs.length * 100}%`;
+      document.getElementById('examText').textContent = q.question;
+      const choices = document.getElementById('examChoices');
+      choices.innerHTML = '';
+      q.choices.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'choice';
+        if (exam.answers[exam.idx] === i) b.classList.add('correct');
+        b.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(c)}</span>`;
+        b.onclick = () => { exam.answers[exam.idx] = i; renderExam(); };
+        choices.appendChild(b);
+      });
+      document.getElementById('examNextBtn').classList.toggle('hidden', exam.idx === exam.qs.length - 1);
+      document.getElementById('examFinishBtn').classList.toggle('hidden', exam.idx !== exam.qs.length - 1);
+    }
+    function examPrev() { if (exam.idx > 0) { exam.idx--; renderExam(); } }
+    function examNext() { if (exam.idx < exam.qs.length - 1) { exam.idx++; renderExam(); } }
+    function finishExam() {
+      let score = 0;
+      const rows = exam.qs.map((q, idx) => {
+        const correct = exam.answers[idx] === q.answer;
+        if (correct) score++;
+        recordAnswer(q, correct);
+        return { q, idx, correct, chosen: exam.answers[idx] };
+      });
+      const pct = Math.round(score / exam.qs.length * 100);
+      progress.exams.push({ date: new Date().toISOString(), mode: exam.mode, score, total: exam.qs.length, scorePct: pct });
+      saveProgress();
+      showScreen('results');
+      document.getElementById('resultsTitle').textContent = `${exam.mode} exam results`;
+      document.getElementById('resultsSummary').textContent = `Score: ${score}/${exam.qs.length} (${pct}%). ${pct >= 80 ? 'Strong result.' : 'Review missed questions and retry.'}`;
+      document.getElementById('resultsDetails').innerHTML = `<table class="table"><thead><tr><th>#</th><th>Result</th><th>Question</th><th>Correct answer</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.idx+1}</td><td>${r.correct ? '✅' : '❌'}</td><td>${escapeHtml(r.q.question)}</td><td>${escapeHtml(r.q.choices[r.q.answer])}<br><span class="muted small">${escapeHtml(r.q.explanation)}</span></td></tr>`).join('')}</tbody></table>`;
+    }
+    function endSession() { session = null; exam = null; showScreen('home'); }
+    function renderLabs() {
+      document.getElementById('labChecklist').innerHTML = LABS.map((l, i) => `<label class="labItem"><input type="checkbox" ${progress.labs[i] ? 'checked' : ''} onchange="progress.labs[${i}] = this.checked; saveProgress();"><span>${escapeHtml(l)}</span></label>`).join('');
+    }
+    function resetLabChecklist() { if (confirm('Reset lab checklist?')) { progress.labs = {}; saveProgress(); renderLabs(); } }
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'security-trainer-progress.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    function importProgress(evt) {
+      const file = evt.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try { progress = JSON.parse(reader.result); saveProgress(); alert('Progress imported.'); showScreen('home'); } catch { alert('Could not import this file.'); } };
+      reader.readAsText(file);
+    }
+    function escapeHtml(s) { return String(s ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+    updateStats();
+  </script>
+</body>
+</html>
